@@ -97,6 +97,8 @@ html.photo-viewer-open body {
     object-fit: contain;
     pointer-events: none;
     -webkit-user-drag: none;
+    transform-origin: center center;
+    will-change: transform;
 }
 
 @keyframes photo-viewer-fade-in {
@@ -128,19 +130,51 @@ html.photo-viewer-open body {
     text-align: center;
 }
 
-.photo-viewer-close {
+.photo-viewer-toolbar {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     top: 1em;
     right: 1em;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+}
+
+.photo-viewer-btn,
+.photo-viewer-close {
+    display: inline-grid;
+    place-items: center;
     border: 0;
     border-radius: 50%;
-    width: 2.5em;
-    height: 2.5em;
+    width: 2.35em;
+    height: 2.35em;
+    padding: 0;
     color: #111;
-    background: #fff;
-    font-size: 1.4em;
+    background: rgb(255 255 255 / 92%);
+    font-size: 1.25em;
+    line-height: 1;
+    text-decoration: none;
     cursor: pointer;
+}
+
+.photo-viewer-zoom-reset {
+    width: auto;
+    min-width: 3.1em;
+    padding: 0 0.6em;
+    border-radius: 999px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.photo-viewer-btn:hover,
+.photo-viewer-close:hover,
+.photo-viewer-nav:hover {
+    background: #fff;
+}
+
+.photo-viewer-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
 }
 
 .photo-viewer-nav {
