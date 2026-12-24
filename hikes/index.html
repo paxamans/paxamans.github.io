@@ -6,7 +6,8 @@
     <meta name="description" content="sharing personal opinion online">
     <title>Iggys website | Hikes</title>
     
-    <link rel="stylesheet" href="https://paxamans.github.io/style.css">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     
     
         
@@ -45,7 +46,7 @@
 <img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/paxamans/p1130478.webp" alt="P1130478" />
 <img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/paxamans/8-1.jpg" alt="8" /></p>
 </details>
-┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅
+<hr>
 <p>Wednesday, 12th of February, 2025.</p>
 <iframe width="100%" height="300px" frameborder="0" allowfullscreen allow="geolocation" src="//umap.openstreetmap.fr/en/map/untitled-map_1179210?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=false&datalayers=71cea16b-ec69-499b-b7ee-9aba6fac1ace%2C6bbe791d-9d85-4974-9c03-87f56da22043%2C8bb76f1e-a317-4f24-bf96-bc9bb9738d07#15/50.4481/14.5742"></iframe><p><a href="//umap.openstreetmap.fr/en/map/untitled-map_1179210?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=false&datalayers=71cea16b-ec69-499b-b7ee-9aba6fac1ace%2C6bbe791d-9d85-4974-9c03-87f56da22043%2C8bb76f1e-a317-4f24-bf96-bc9bb9738d07#15/50.4481/14.5742">See full screen</a></p>
 <details>
@@ -68,9 +69,51 @@
 <img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/paxamans/img_20250212_154812-1.jpg" alt="IMG_20250212_154812" />
 <img src="https://bear-images.sfo2.cdn.digitaloceanspaces.com/paxamans/img_20250212_154814.jpg" alt="IMG_20250212_154814" /></p>
 </details>
+<hr>
+<p>Wednesday, 23rd of December, 2026 &mdash; Dobřichovice (7.9 km).</p>
+<div class="hike-map" data-gpx="/hikes/23.12.26%20dobrichovice/cct%2023%20pro%202026.gpx" aria-label="Dobřichovice hike route map"></div>
+<p><a href="/hikes/23.12.26%20dobrichovice/cct%2023%20pro%202026.gpx" download>Download GPX track</a></p>
+<details>
+<summary>photos 23.12.26 dobrichovice</summary>
+<p><img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-23_17-34-46.jpg" alt="Dobřichovice 1" loading="lazy" />
+<img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-23_20-15-50.jpg" alt="Dobřichovice 2" loading="lazy" />
+<img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-23_20-15-52.jpg" alt="Dobřichovice 3" loading="lazy" />
+<img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-24_07-54-07.jpg" alt="Dobřichovice 4" loading="lazy" />
+<img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-24_07-54-09.jpg" alt="Dobřichovice 5" loading="lazy" />
+<img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-24_07-54-11.jpg" alt="Dobřichovice 6" loading="lazy" />
+<img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-24_07-54-12.jpg" alt="Dobřichovice 7" loading="lazy" />
+<img src="/hikes/23.12.26%20dobrichovice/photo_2026-12-24_07-54-14.jpg" alt="Dobřichovice 8" loading="lazy" /></p>
+</details>
 
 </main>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script>
+    window.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".hike-map[data-gpx]").forEach(async (el) => {
+            if (typeof L === "undefined") return;
+            try {
+                const res = await fetch(el.dataset.gpx);
+                if (!res.ok) return;
+                const xml = new DOMParser().parseFromString(await res.text(), "application/xml");
+                const points = [...xml.querySelectorAll("trkpt")].map((pt) => [
+                    parseFloat(pt.getAttribute("lat")),
+                    parseFloat(pt.getAttribute("lon")),
+                ]);
+                if (!points.length) return;
+                const map = L.map(el);
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    maxZoom: 18,
+                    attribution: "&copy; OpenStreetMap contributors",
+                }).addTo(map);
+                const route = L.polyline(points, { color: "#e63946", weight: 4 }).addTo(map);
+                map.fitBounds(route.getBounds(), { padding: [20, 20] });
+            } catch (err) {
+                console.error("Failed to render GPX track:", err);
+            }
+        });
+    });
+</script>
 <script src="/photo-gallery.js" defer></script>
 
     <div class="dark-mode-buttons">
